@@ -1,0 +1,8 @@
+#!/bin/sh
+
+if [ "$#" -eq 0 ]; then
+  printf 'Please provide a file name.\n' >&2
+  exit 1
+fi
+
+glow -s dark "$@" | more -r

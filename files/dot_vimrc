@@ -1,0 +1,25 @@
+" Enable filetype detection
+filetype plugin indent on
+
+" Set backspace behavior
+set nocompatible
+set backspace=indent,eol,start
+
+" Set <End> key behavior
+set virtualedit=onemore
+nnoremap <End> $l
+
+" Global tab configuration
+set tabstop=4
+set shiftwidth=4
+set softtabstop=4
+set expandtab
+
+" Specific tab configurations
+augroup my_sh_settings
+  autocmd!
+  autocmd FileType sh setlocal tabstop=2 shiftwidth=2 softtabstop=2 expandtab
+augroup END
+
+" Cheatsheet:
+"   use :retab for applying tab configuration to a file.
