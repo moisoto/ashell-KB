@@ -1,7 +1,7 @@
 
 # a-shell Knowledge Base
 
-a-shell is a Native terminal app for iPad that runs a command intepreter based on `ios_system`.
+[a-shell](https://holzschu.github.io/a-Shell_iOS/) is a Native terminal app for iPad that runs a command intepreter based on `ios_system`.
 
 Some utilities are compiled using native ARM64 codes, other use WebAssembly.
 
