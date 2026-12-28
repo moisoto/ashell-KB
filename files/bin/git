@@ -14,7 +14,7 @@ case "$1" in
             blue  = "\033[38;2;166;200;255m"
             reset = "\033[0m"
         }
-        /On branch/              { color = cyan }
+        /On branch/               { color = cyan }
         /Changes to be committed/ { color = green }
         /Changes not staged/      { color = red }
         /Untracked files/         { color = blue }

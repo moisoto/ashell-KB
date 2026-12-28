@@ -22,7 +22,7 @@ esac
 for package in "$@"; do
 
   echo "Installing package $package..."
-  pkg install $package 
+  pkg install $package
   echo
 
 done
