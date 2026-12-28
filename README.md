@@ -112,3 +112,4 @@ downloadFile install.sh
 
 # Setup files in your a-Shell working directory
 ./install.sh
+```
