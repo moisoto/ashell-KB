@@ -96,4 +96,19 @@ When using `pickFolder` the selected folder will be available as a bookmark name
 
 ## Custom configuration and scripts
 
-Included in this repository there's a [files](files/) folder that contains configuration files and scripts used in my a-shell setup. You can check it and use as needed.
+Included in this repository there's a [files](files/) folder that contains configuration files and scripts used in my a-shell setup.
+
+If you have a fresh a-Shell install you can set them up as follows:
+
+- Look for a folder called a-Shell iCloud Drive and clone ashell-KB inside it.
+- Run [install.sh](install.sh) from your a-shell command line:
+
+```shell
+# cd into repository using ~cloud bookmark
+cd ~cloud/ashell-KB
+
+# Force download if not synced
+downloadFile install.sh
+
+# Setup files in your a-Shell working directory
+./install.sh
