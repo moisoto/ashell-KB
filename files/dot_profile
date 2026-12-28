@@ -2,6 +2,7 @@
 alias jq="yq -p=json -o=json"
 alias ll="ls -lrt"
 alias la="ls -la"
+alias l1="ls -1"
 alias vi="vim"
 alias sm='showmarks | awk '\''{sub(/^[^:]+:/, "\033[38;2;166;200;255m&\033[0m"); print}'\'''
 alias smn='showmarks | awk '\''{sub(/:.*/, ""); print "\033[38;2;166;200;255m" $0 "\033[0m"}'\'''
@@ -15,9 +16,8 @@ export PAGER=~/bin/more -r
 echo "--------------------"
 echo " Welcome to a-shell "
 echo "--------------------"
-echo "To use the icloud folder type:"
-echo "cd ~cloud" | awk '{print "\033[38;2;166;200;255m" $0 "\033[0m\n"}'
 echo "To access Runscape folder:"
 echo "cd ~Runescape" | awk '{print "\033[38;2;166;200;255m" $0 "\033[0m\n"}'
-
-
+dash -c 'echo "You are on $(uname -m)"' | awk '{print "\033[38;2;76;175;80m" $0 "\033[0m"}'
+echo "Leaving you into ~cloud folder..." | awk '{print "\033[38;2;166;200;255m" $0 "\033[0m\n"}'
+cd ~cloud

@@ -24,7 +24,7 @@ if [ ! -z "$(ls -A "$dest/files")" ]; then
 fi
 
 # Use positional parameters to emulate an array
-set -- ".profile" ".vimrc" "packages.sh" "update-kb.sh" "bin/glowp" "bin/imgcat"
+set -- ".profile" ".vimrc" "packages.sh" "update-kb.sh" "bin/glowp" "bin/imgcat" "bin/git"
 
 for file in "$@"; do
 

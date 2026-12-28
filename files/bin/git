@@ -1,0 +1,27 @@
+#!/bin/sh
+
+case "$1" in
+    diff)
+        shift
+        lg2 diff --color "$@"
+        ;;
+    status)
+        lg2 "$@" | awk '
+        BEGIN {
+            green = "\033[38;2;76;175;80m"
+            red   = "\033[38;2;244;67;54m"
+            cyan  = "\033[38;2;38;198;218m"
+            blue  = "\033[38;2;166;200;255m"
+            reset = "\033[0m"
+        }
+        /On branch/              { color = cyan }
+        /Changes to be committed/ { color = green }
+        /Changes not staged/      { color = red }
+        /Untracked files/         { color = blue }
+        { print color $0 reset }
+        '
+        ;;
+    *)
+        lg2 "$@"
+        ;;
+esac
