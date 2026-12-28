@@ -1,0 +1,43 @@
+#!/bin/sh
+
+paged=0
+has_color=0
+has_paging=0
+
+for arg in "$@"; do
+  case "$arg" in
+    --paged)
+      paged=1
+      ;;
+    --color|--color=*)
+      has_color=1
+      ;;
+    --paging|--paging=*)
+      has_paging=1
+      ;;
+  esac
+done
+
+if [ "$paged" -eq 0 ]; then
+  exec bat.wasm3 "$@"
+fi
+
+# Remove --paged while preserving all other arguments.
+for arg in "$@"; do
+  shift
+  case "$arg" in
+    --paged) ;;
+    *) set -- "$@" "$arg" ;;
+  esac
+done
+
+# Add default options if not explicitly provided.
+if [ "$has_paging" -eq 0 ]; then
+  set -- --paging never "$@"
+fi
+
+if [ "$has_color" -eq 0 ]; then
+  set -- --color always "$@"
+fi
+
+bat.wasm3 "$@" | more -r
