@@ -18,7 +18,7 @@ print_image() {
     [ -n "$7" ] && printf ";preserveAspectRatio=%s" "$7"
     [ -n "$8" ] && printf ";type=%s" "$8"
     printf ":" 
-    cat $HOME/tmp/image.b64
+    cat "$HOME/tmp/image.b64"
 	printf "\a"
     printf '\n'
     # [ "$4" == "1" ] && echo "$1"
@@ -120,7 +120,7 @@ while [ $# -gt 0 ]; do
         ;;
     *)
         if [ -r "$1" ]; then
-		    base64 -e $1 | tr -d '\n' > $HOME/tmp/image.b64
+		    base64 -e "$1" | tr -d '\n' > "$HOME/tmp/image.b64"
         else
             error "imgcat: $1: No such file or directory"
             exit 2
