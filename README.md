@@ -112,4 +112,10 @@ downloadFile install.sh
 
 # Setup files in your a-Shell working directory
 ./install.sh
+
+# Change into working directory
+cd
+
+# Install packages
+./packages.sh
 ```
