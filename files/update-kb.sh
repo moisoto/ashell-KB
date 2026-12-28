@@ -18,13 +18,13 @@ mkdir -p $dest/bk/bin
 # Backup if files folder is not empty
 if [ ! -z "$(ls -A "$dest/files")" ]; then
   echo "Backing Up Files..."
-  cp $dest/files/* $dest/bk/
+  cp -r $dest/files/* $dest/bk/
   echo "done."
   echo
 fi
 
 # Use positional parameters to emulate an array
-set -- ".profile" ".vimrc" "packages.sh" "update-kb.sh" "bin/glowp"
+set -- ".profile" ".vimrc" "packages.sh" "update-kb.sh" "bin/glowp" "bin/imgcat"
 
 for file in "$@"; do
 
