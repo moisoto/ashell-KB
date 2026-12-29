@@ -1,5 +1,14 @@
 #!/bin/sh
 
+# Only run on a-Shell
+case "$APPNAME" in
+  a-Shell*) ;;
+  *)
+  echo "This script must be run inside a-Shell. Aborted." | awk '{print "\033[38;5;217m" $0 "\033[0m\n"}'
+  exit 1
+  ;;
+esac
+
 # Use positional parameters to emulate an array
 set -- "bat" "coreutils" "glow" "llvm-22" "which" "printf" "rg" "yq"
 
