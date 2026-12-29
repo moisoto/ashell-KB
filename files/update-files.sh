@@ -21,7 +21,7 @@ if [ -d "$dst_dir" ]; then
 fi
 
 # Use positional parameters to emulate an array
-set -- ".profile" ".vimrc" "packages.sh" "update-kb.sh" "bin/glowp" "bin/imgcat" "bin/git"
+set -- ".profile" ".vimrc" "packages.sh" "update-kb.sh" "bin/glowp" "bin/imgcat" "bin/git" "bin/checkmark"
 
 echo
 echo "Destination Folder set to:"

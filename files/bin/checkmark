@@ -1,0 +1,9 @@
+bookmark="$1"
+if [ ! -z "$bookmark" ]; then
+  if showmarks | grep -q "^~${bookmark}:"; then
+    echo "To access $bookmark folder:"
+    echo "cd ~$bookmark" | awk '{print "\033[38;2;166;200;255m" $0 "\033[0m\n"}'
+  fi
+else
+  exit 1
+fi

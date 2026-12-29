@@ -17,8 +17,7 @@ export PAGER=~/bin/more -r
 echo "--------------------"
 echo " Welcome to a-shell "
 echo "--------------------"
-echo "To access Runscape folder:"
-echo "cd ~Runescape" | awk '{print "\033[38;2;166;200;255m" $0 "\033[0m\n"}'
+dash ~/Documents/bin/checkmark Runestone
 dash -c 'echo "You are on $(uname -m)"' | awk '{print "\033[38;2;76;175;80m" $0 "\033[0m"}'
 echo "Leaving you into ~cloud folder..." | awk '{print "\033[38;2;166;200;255m" $0 "\033[0m\n"}'
 cd ~cloud
