@@ -100,22 +100,18 @@ Included in this repository there's a [files](files/) folder that contains confi
 
 If you have a fresh a-Shell install you can set them up as follows:
 
-- Look for a folder called a-Shell iCloud Drive and clone ashell-KB inside it.
-- Run [install.sh](install.sh) from your a-shell command line:
-
 ```shell
-# cd into repository using ~cloud bookmark
-cd ~cloud/ashell-KB
+# cd into a-Shell iCloud folder using ~cloud bookmark
+cd ~cloud
 
-# Force download if not synced
-downloadFile install.sh
+# Download ashell-KB-main
+curl -fL --progress-bar https://github.com/moisoto/ashell-KB/archive/refs/heads/main.tar.gz | tar -xzf -
+cd ashell-KB-main
 
 # Setup files in your a-Shell working directory
 ./install.sh
 
-# Change into working directory
+# Change into working directory and install packages
 cd
-
-# Install packages
 ./packages.sh
 ```
