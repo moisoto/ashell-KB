@@ -1,10 +1,11 @@
 # Aliases
 alias jq="yq -p=json -o=json"
-alias ll="ls -lrt"
+alias ll="ls -lrot"
 alias la="ls -la"
 alias l1="ls -1"
 alias vi="vim"
 alias grs="git remote show -v"
+alias lhosts="grep 'Host ' ~/Documents/.ssh/config"
 alias sm='showmarks | awk '\''{sub(/^[^:]+:/, "\033[38;2;166;200;255m&\033[0m"); print}'\'''
 alias smn='showmarks | awk '\''{sub(/:.*/, ""); print "\033[38;2;166;200;255m" $0 "\033[0m"}'\'''
 
