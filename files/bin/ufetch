@@ -1,0 +1,83 @@
+#!/bin/sh
+#
+# ufetch-ashell - tiny system info for a-Shell
+
+## HELPER
+
+ansi()
+{
+  awk -v code="$1" 'BEGIN {printf "\033[%sm", code}'
+}
+
+## INFO
+
+# New Host & OS detection code
+plist="/System/Library/CoreServices/SystemVersion.plist"
+host="${HOSTNAME:-$(uname -m)}"
+os_name="$(sed -n '/ProductName/{n;p;}' "$plist" | sed -E 's/.*<string>(.*)<\/string>/\1/')"
+os_version="$(sed -n '/ProductVersion/{n;p;}' "$plist" | sed -E 's/.*<string>(.*)<\/string>/\1/')"
+
+case "$host" in
+  iPad*)   os_name="iPadOS" ;;
+  iPhone*) os_name="iOS" ;;
+esac
+
+os="$os_name $os_version"
+
+kernel="$(uname -sr)"
+uptime="$(uptime | awk -F, '{sub(".*up ",x,$1);print $1}' | sed -e 's/^[ \t]*//')"
+shell="$(basename "${SHELL}")"
+
+## PACKAGE MANAGER DETECTION
+
+if [ -x "$(command -v pkg)" ]; then
+	packages="$(pkg list | wc -l)"
+else
+	packages='unknown'
+fi
+
+packages="$(echo "${packages}" | sed 's/^[[:blank:]]*//')"
+
+## UI DETECTION
+
+if [ -n "${DE}" ]; then
+	ui="${DE}"
+	uitype='DE'
+elif [ -n "${WM}" ]; then
+	ui="${WM}"
+	uitype='WM'
+else
+	ui='SpringBoard'
+	uitype='DE'
+fi
+
+ui="$(basename "${ui}")"
+
+## DEFINE COLORS
+
+reset="$(ansi 0)"
+bold="$(ansi 1)"
+
+lightblue="$(ansi '38;2;166;200;255')"
+green="$(ansi '38;2;76;175;80')"
+silver="$(ansi '38;2;192;192;192')"
+
+lc="${reset}${bold}${lightblue}" # labels
+nc="${reset}${bold}${green}"     # user and hostname
+ic="${reset}"                    # info
+c0="${reset}${silver}"           # first color
+
+
+## OUTPUT
+
+cat <<EOF
+${c0}          _${reset}
+${c0}         (/     ${nc}${USER}${ic}@${nc}${host}${reset}
+${c0}    .---__--.   ${lc}OS:        ${ic}${os}${reset}
+${c0}   /         \  ${lc}KERNEL:    ${ic}${kernel}${reset}
+${c0}  |         /   ${lc}UPTIME:    ${ic}${uptime}${reset}
+${c0}  |         \\_  ${lc}PACKAGES:  ${ic}${packages}${reset}
+${c0}   \         /  ${lc}SHELL:     ${ic}${shell}${reset}
+${c0}    \`._.-._.\`   ${lc}${uitype}:        ${ic}${ui}${reset}
+
+EOF

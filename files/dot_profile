@@ -19,6 +19,10 @@ echo "--------------------"
 echo " Welcome to a-shell "
 echo "--------------------"
 dash ~/Documents/bin/checkmark Runestone
+
+dash -c 'command -v ufetch >/dev/null 2>&1 && ufetch'
+echo
+
 dash -c 'echo "You are on $(uname -m)"' | awk '{print "\033[38;2;76;175;80m" $0 "\033[0m"}'
 echo "Leaving you into ~cloud folder..." | awk '{print "\033[38;2;166;200;255m" $0 "\033[0m\n"}'
 cd ~cloud
